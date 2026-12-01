@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>吉普车模型对照 · AI Study</title>
+  <link rel="icon" href="./cube.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-NL9YhyoC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DpjGAnMP.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.8 9.4 5.1v10.2L12 22.2l-9.4-5.1V6.9zM2.8 7 12 12l9.2-5M12 12v10"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="16" rx="1.8"/><path d="m3.8 17 5-5 3.7 3.3 2.6-2.6 5.4 5.1"/><circle cx="15.8" cy="8.3" r="1"/></symbol>
+    <symbol id="compare" viewBox="0 0 24 24"><rect x="2" y="4.3" width="20" height="15.4" rx="1.6"/><path d="M12 4.5v15"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+  </svg>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand"><svg aria-hidden="true"><use href="#cube"/></svg><strong>AI Study</strong><span class="brand-section">三维建模</span></div>
+      <button class="button outline" type="button" data-reference><svg aria-hidden="true"><use href="#photo"/></svg>查看原图</button>
+    </header>
+    <main>
+      <div class="intro"><h1>吉普车模型对照</h1><p>同一辆吉普车的<span id="model-count"></span>重建作品。打开模型可旋转查看。</p></div>
+      <div class="toolbar"><div class="filters" role="group" aria-label="按建模方式筛选"></div>
+        <button id="compare-open" class="button primary" type="button"><svg aria-hidden="true"><use href="#compare"/></svg>并排比较</button>
+      </div>
+      <div id="catalog" class="catalog" aria-label="模型作品"></div>
+    </main>
+  </div>
+  <dialog id="studio" aria-labelledby="studio-title">
+    <div class="dialog-head"><h2 id="studio-title">模型查看</h2><div class="dialog-actions"><button class="button outline small" type="button" data-reference><svg aria-hidden="true"><use href="#photo"/></svg>查看原图</button><button class="icon-button" type="button" aria-label="关闭模型查看" data-close><svg aria-hidden="true"><use href="#close"/></svg></button></div></div>
+    <div class="studio-controls"><div class="view-buttons" role="group" aria-label="预设视角"><button type="button" data-angle="hero">斜前方</button><button type="button" data-angle="side">正侧面</button><button type="button" data-angle="rear">车尾</button></div><button class="button outline small" id="enter-pair" type="button"><svg aria-hidden="true"><use href="#compare"/></svg>并排比较</button><label class="sync" hidden><input type="checkbox" id="sync" checked>联动视角</label></div>
+    <div id="stages" class="stages"></div>
+    <p class="usage">拖动旋转，滚轮或双指缩放。聚焦模型后也可用方向键旋转。</p>
+  </dialog>
+  <dialog id="reference" aria-labelledby="ref-title">
+    <div class="dialog-head"><h2 id="ref-title">原始参考图</h2><button class="icon-button" type="button" aria-label="关闭原图" data-close><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="view-buttons ref-tabs" role="group" aria-label="参考图"><button type="button" data-ref="hero">斜前方</button><button type="button" data-ref="views">四视图</button></div>
+    <img id="ref-image" alt="" width="1280" height="853">
+  </dialog>
+  <template id="card"><button class="card" type="button"><img class="plate" width="680" height="480" alt=""><span class="card-title"><strong></strong><svg aria-hidden="true"><use href="#open"/></svg></span><span class="card-meta"></span></button></template>
+  <template id="stage"><section class="stage"><div class="stage-head"><h3></h3><select aria-label="选择模型"></select></div><div class="viewport"><img class="fallback" alt=""><div class="loading" role="status"><span>正在加载 3D…</span><button type="button" hidden>重试</button></div></div><div class="stage-details"><p class="model-info"></p><div class="asset-links"><a class="glb"><svg aria-hidden="true"><use href="#download"/></svg>下载 GLB</a><a class="usdz" rel="ar" hidden><img src="./cube.svg" alt="">iPhone 轻量版</a></div></div></section></template>
+  <noscript>请启用 JavaScript 以打开三维模型。</noscript>
+</body>
+</html>
